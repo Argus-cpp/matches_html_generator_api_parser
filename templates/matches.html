@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Основные SEO метатеги -->
+    <title>{{ title }} | Актуальное расписание киберспортивных турниров</title>
+    <meta name="description" content="{{ description }} Свежие результаты, расписание матчей CS2, Dota 2, LoL, Valorant и других дисциплин. Актуальные данные от PandaScore.">
+    <meta name="keywords" content="киберспорт, матчи, расписание, результаты, CS2, Dota 2, League of Legends, Valorant, сегодня, вчера, завтра, турниры, киберспортивные матчи, расписание матчей, результаты матчей, киберспорт сегодня, киберспорт расписание">
+    <meta name="author" content="CyberSports News">
+    <meta name="copyright" content="CyberSports News">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="yandex" content="index, follow">
+    <meta name="revisit-after" content="1 day">
+    <meta name="language" content="Russian">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="General">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://data.hellspace.ru/matches/">
+    <link rel="alternate" hreflang="ru" href="https://data.hellspace.ru/matches/">
+    <link rel="alternate" hreflang="x-default" href="https://data.hellspace.ru/matches/">
+
+    <!-- Open Graph (Facebook, VK, Telegram) -->
+    <meta property="og:title" content="{{ title }} | Актуальное расписание киберспортивных турниров">
+    <meta property="og:description" content="Расписание киберспортивных матчей на сегодня, вчера и завтра. CS2, Dota 2, LoL, Valorant и другие дисциплины. Результаты матчей и турнирная таблица.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://data.hellspace.ru/matches/">
+    <meta property="og:image" content="https://data.hellspace.ru/matches/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Киберспортивные матчи - расписание и результаты">
+    <meta property="og:site_name" content="CyberSports News">
+    <meta property="og:locale" content="ru_RU">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }} | Актуальное расписание киберспортивных турниров">
+    <meta name="twitter:description" content="Расписание киберспортивных матчей на сегодня, вчера и завтра. Актуальные данные от PandaScore.">
+    <meta name="twitter:image" content="https://data.hellspace.ru/matches/twitter-image.jpg">
+    <meta name="twitter:site" content="@cybersports">
+    <meta name="twitter:creator" content="@cybersports">
+
+    <!-- Dublin Core -->
+    <meta name="DC.title" content="Киберспортивные матчи - расписание и результаты">
+    <meta name="DC.creator" content="CyberSports News">
+    <meta name="DC.subject" content="Киберспорт, расписание матчей, результаты">
+    <meta name="DC.description" content="Актуальное расписание киберспортивных матчей">
+    <meta name="DC.date" content="{{ current_year }}">
+    <meta name="DC.type" content="Collection">
+    <meta name="DC.format" content="text/html">
+    <meta name="DC.language" content="ru">
+
+    <!-- Геотаргетинг -->
+    <meta name="geo.region" content="RU">
+    <meta name="geo.placename" content="Russia">
+    <meta name="geo.position" content="55.751244;37.618423">
+    <meta name="ICBM" content="55.751244, 37.618423">
+
+    <!-- Мобильная оптимизация -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CyberSports">
+
+    <!-- Preconnect для ускорения загрузки -->
+    <link rel="preconnect" href="https://code.jquery.com" crossorigin>
+    <link rel="dns-prefetch" href="https://code.jquery.com">
+
+    <!-- Favicon и иконки -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+    <!-- Schema.org комплексная разметка -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://data.hellspace.ru/matches/#organization",
+                "name": "CyberSports News",
+                "url": "https://data.hellspace.ru/matches/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://data.hellspace.ru/matches/logo.png",
+                    "width": "512",
+                    "height": "512"
+                },
+                "description": "Киберспортивный портал с актуальным расписанием матчей и результатами турниров",
+                "sameAs": [
+                    "https://t.me/cybersports",
+                    "https://vk.com/cybersports",
+                    "https://twitter.com/cybersports"
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "email": "info@cybersports.news",
+                    "contactType": "customer service",
+                    "availableLanguage": ["Russian", "English"]
+                },
+                "foundingDate": "2024",
+                "founders": [
+                    {
+                        "@type": "Person",
+                        "name": "CyberSports Team"
+                    }
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://data.hellspace.ru/matches/#website",
+                "url": "https://data.hellspace.ru/matches/",
+                "name": "CyberSports News",
+                "description": "Расписание киберспортивных матчей",
+                "publisher": {
+                    "@id": "https://data.hellspace.ru/matches/#organization"
+                },
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://data.hellspace.ru/matches/search?q={search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://data.hellspace.ru/matches/#webpage",
+                "url": "https://data.hellspace.ru/matches/",
+                "name": "{{ title }}",
+                "description": "{{ description }}",
+                "inLanguage": "ru-RU",
+                "isPartOf": {
+                    "@id": "https://data.hellspace.ru/matches/#website"
+                },
+                "about": {
+                    "@type": "Thing",
+                    "name": "Киберспорт",
+                    "description": "Профессиональные соревнования по компьютерным играм"
+                },
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Матчи вчера",
+                            "url": "https://data.hellspace.ru/matches/#yesterday"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": "Матчи сегодня",
+                            "url": "https://data.hellspace.ru/matches/#today"
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": "Матчи завтра",
+                            "url": "https://data.hellspace.ru/matches/#tomorrow"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": "https://data.hellspace.ru/matches/#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Главная",
+                        "item": "https://data.hellspace.ru/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Киберспортивные матчи",
+                        "item": "https://data.hellspace.ru/matches/"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+
+    <!-- Микроразметка для каждого матча (будет добавлена динамически) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .date {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .nav {
+            background: #f8f9fa;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+            background: white;
+            color: #667eea;
+            border: 1px solid #667eea;
+            font-size: 1em;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .matches {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .match-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tournament {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .league {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .match-content {
+            padding: 20px;
+        }
+
+        .teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .team {
+            flex: 1;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .team-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .vs {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            padding: 0 15px;
+        }
+
+        .match-info {
+            text-align: center;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .status-running {
+            background: #4caf50;
+            color: white;
+        }
+
+        .status-finished {
+            background: #9e9e9e;
+            color: white;
+        }
+
+        .status-not_started {
+            background: #ff9800;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state p {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .teams {
+                flex-direction: column;
+            }
+
+            .vs {
+                margin: 10px 0;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .nav {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                text-align: center;
+            }
+
+            .matches {
+                padding: 20px;
+            }
+        }
+
+        /* Адаптация для печати */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .nav {
+                display: none;
+            }
+            .match-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Киберспортивные матчи</h1>
+            <div class="subtitle">Актуальное расписание и результаты турниров</div>
+            <div class="date" id="current-date"></div>
+        </header>
+
+        <div class="nav">
+            <button class="nav-btn" data-period="yesterday" aria-label="Матчи за вчерашний день">📅 Вчера</button>
+            <button class="nav-btn active" data-period="today" aria-label="Матчи на сегодня">🎮 Сегодня</button>
+            <button class="nav-btn" data-period="tomorrow" aria-label="Матчи на завтрашний день">⏰ Завтра</button>
+        </div>
+
+        <div class="matches" id="matches-container">
+            <div style="text-align: center; padding: 40px;">
+                <div>Загрузка матчей...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // Данные от сервера (встроены в HTML)
+        const matchesData = {{ data|safe }};
+
+        let currentPeriod = 'today';
+
+        // Функция отображения матчей с микроразметкой
+        function renderMatches(period) {
+            const data = matchesData[period];
+            const container = $('#matches-container');
+
+            if (!data || !data.matches || data.matches.length === 0) {
+                container.html(`
+                    <div class="empty-state" itemscope itemtype="https://schema.org/Thing">
+                        <p>😔 На ${data?.name || period} матчей не найдено</p>
+                        <p>Попробуйте посмотреть матчи на другой день</p>
+                        <p>📅 <a href="#" onclick="setActivePeriod('yesterday'); return false;">Вчерашние матчи</a> |
+                           <a href="#" onclick="setActivePeriod('tomorrow'); return false;">Матчи на завтра</a></p>
+                    </div>
+                `);
+                return;
+            }
+
+            let html = '';
+            let matchList = [];
+
+            for (let i = 0; i < data.matches.length; i++) {
+                const match = data.matches[i];
+                matchList.push(match.name || `${match.team1} vs ${match.team2}`);
+
+                // Форматируем дату
+                let matchTime = '';
+                let isoDate = '';
+                if (match.begin_at) {
+                    const date = new Date(match.begin_at);
+                    isoDate = match.begin_at;
+                    matchTime = date.toLocaleString('ru-RU', {
+                        day: '2-digit',
+                        month: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+
+                // Определяем статус
+                let statusClass = 'status-not_started';
+                let statusText = '⏰ Предстоящий';
+                if (match.status === 'running') {
+                    statusClass = 'status-running';
+                    statusText = '🔴 Идет сейчас';
+                } else if (match.status === 'finished') {
+                    statusClass = 'status-finished';
+                    statusText = '✅ Завершен';
+                }
+
+                // Результаты
+                let resultsHtml = '';
+                let resultText = '';
+                if (match.results && match.results.length > 0) {
+                    resultText = match.results.map(r => `${r.team_id}: ${r.score}`).join(', ');
+                    resultsHtml = `<div style="margin-top: 10px;"><strong>Результат:</strong> ${resultText}</div>`;
+                }
+
+                html += `
+                    <div class="match-card" itemscope itemtype="https://schema.org/SportsEvent">
+                        <div class="match-header">
+                            <div class="tournament" itemprop="name">${escapeHtml(match.tournament)}</div>
+                            <div class="league" itemprop="organizer" itemscope itemtype="https://schema.org/Organization">
+                                <span itemprop="name">${escapeHtml(match.league)}</span>
+                            </div>
+                        </div>
+                        <div class="match-content">
+                            <div class="teams">
+                                <div class="team" itemprop="homeTeam" itemscope itemtype="https://schema.org/SportsTeam">
+                                    <div class="team-name" itemprop="name">${escapeHtml(match.team1)}</div>
+                                </div>
+                                <div class="vs">VS</div>
+                                <div class="team" itemprop="awayTeam" itemscope itemtype="https://schema.org/SportsTeam">
+                                    <div class="team-name" itemprop="name">${escapeHtml(match.team2)}</div>
+                                </div>
+                            </div>
+                            <div class="match-info">
+                                ${matchTime ? `<div>🕐 Начало: <time datetime="${isoDate}" itemprop="startDate">${matchTime}</time></div>` : ''}
+                                <div class="status ${statusClass}" itemprop="eventStatus">${statusText}</div>
+                                ${resultsHtml}
+                                ${resultText ? `<meta itemprop="score" content="${resultText}">` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Добавляем JSON-LD для списка матчей
+            const jsonLd = {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": `${data.name} киберспортивные матчи`,
+                "description": `Список киберспортивных матчей на ${data.name}`,
+                "numberOfItems": data.matches.length,
+                "itemListElement": matchList.map((name, idx) => ({
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "name": name
+                }))
+            };
+
+            container.html(html);
+
+            // Добавляем JSON-LD скрипт
+            $('<script>').attr('type', 'application/ld+json').text(JSON.stringify(jsonLd)).appendTo(container);
+        }
+
+        // Функция для защиты от XSS
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Обновление активной кнопки и даты
+        function setActivePeriod(period) {
+            currentPeriod = period;
+
+            // Обновляем кнопки
+            $('.nav-btn').removeClass('active');
+            $(`.nav-btn[data-period="${period}"]`).addClass('active');
+
+            // Обновляем дату
+            const data = matchesData[period];
+            if (data && data.date) {
+                $('#current-date').text(data.date + ' • ' + data.name);
+                // Обновляем title для SEO
+                document.title = `Киберспортивные матчи на ${data.name} - расписание и результаты`;
+            }
+
+            // Рендерим матчи
+            renderMatches(period);
+        }
+
+        // Обработчики событий
+        $(document).ready(function() {
+            // Устанавливаем начальную дату
+            const initialData = matchesData['today'];
+            if (initialData && initialData.date) {
+                $('#current-date').text(initialData.date + ' • ' + initialData.name);
+            }
+
+            // Рендерим сегодняшние матчи
+            renderMatches('today');
+
+            // Обработка кликов по кнопкам
+            $('.nav-btn').on('click', function() {
+                const period = $(this).data('period');
+                if (period !== currentPeriod) {
+                    setActivePeriod(period);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
