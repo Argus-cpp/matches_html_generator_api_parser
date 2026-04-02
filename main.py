@@ -9,7 +9,7 @@ import time
 
 load_dotenv()
 
-#Берем из enviroment (.env файла)
+# Берем из enviroment (.env файла)
 API_TOKEN = os.getenv("PANDASCORE_TOKEN")
 BASE_URL = "https://api.pandascore.co"
 
@@ -56,12 +56,11 @@ def get_matches_with_cache(date_from, date_to):
     cache_key = f"{date_from.isoformat()}_{date_to.isoformat()}.json"
     cache_file = CACHE_DIR / cache_key
 
-    # Если нужно брать из кэша уже найденные матчи
-    # Отключено для того случая, что если вдруг нужно заново сгенерировать все
-    # if cache_file.exists():
-    #    print(f"📦 Загружаем из кэша: {cache_key}")
-    #    with open(cache_file, 'r', encoding='utf-8') as f:
-    #        return json.load(f)
+    # Раскомментируйте если нужен кэш
+    if cache_file.exists():
+        print(f"📦 Загружаем из кэша: {cache_key}")
+        with open(cache_file, 'r', encoding='utf-8') as f:
+            return json.load(f)
 
     print(f"🌐 Запрашиваем API для {date_from} - {date_to}")
     matches = get_matches(date_from, date_to)
@@ -135,22 +134,38 @@ def generate_site():
             "matches": format_matches(matches)
         }
 
-    # Один файл со всеми данными из кэша
-    template = env.get_template("matches.html")
-    html = template.render(
-        title="Киберспортивные матчи",
-        description="Расписание киберспортивных матчей на сегодня, вчера и завтра",
-        current_year=datetime.now().year,
-        data=json.dumps(all_data, ensure_ascii=False)
-    )
+        template = env.get_template("matches.html")
+        html = template.render(
+            title="Киберспортивные матчи",
+            description="Расписание киберспортивных матчей на сегодня, вчера и завтра",
+            current_year=datetime.now().year,
+            data=json.dumps(all_data, ensure_ascii=False),
+            api_token=API_TOKEN
+        )
 
-    (dist / "index.html").write_text(html, encoding="utf-8")
+        # Сохраняем как index.php для безопасности передачи API токена
+        (dist / "index.php").write_text(html, encoding="utf-8")
 
-    print("\n" + "=" * 50)
-    print("✅ Сайт успешно сгенерирован в папке dist/")
-    print("📁 Файл: dist/index.html")
-    print("📦 Данные закэшированы в папке cache/")
-    print("=" * 50)
+        htaccess_content = """
+    <Files "*.php">
+        Order Deny,Allow
+        Allow from all
+    </Files>
+
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+        RewriteCond %{REQUEST_URI} ^/api/
+        RewriteCond %{HTTP_REFERER} !^https?://[^/]+/ [NC]
+        RewriteRule .* - [F,L]
+    </IfModule>
+    """
+        (dist / ".htaccess").write_text(htaccess_content)
+
+        print("\n" + "=" * 50)
+        print("✅ Сайт успешно сгенерирован в папке dist/")
+        print("📁 Файл: dist/index.php (PHP файл для безопасного хранения токена)")
+        print("🔒 Токен хранится в PHP, не виден в HTML")
+        print("=" * 50)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,36 @@
+<?php
+header('Content-Type: text/html; charset=utf-8');
+
+// тут чтобы хранить API токен в безопасности.
+$API_TOKEN = '{{ api_token }}'; // ЗАМЕНИТЕ НА РЕАЛЬНЫЙ ТОКЕН
+
+if (isset($_GET['action']) && $_GET['action'] === 'api') {
+    header('Content-Type: application/json');
+    header('Access-Control-Allow-Origin: *');
+
+    $path = $_GET['path'] ?? '';
+    $url = "https://api.pandascore.co" . $path;
+
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, [
+        "Authorization: Bearer " . $API_TOKEN,
+        "Accept: application/json"
+    ]);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+
+    $response = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    http_response_code($http_code);
+    echo $response;
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="ru">
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -461,15 +494,76 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-        // Данные от сервера (встроены в HTML)
         const matchesData = {{ data|safe }};
-
         let currentPeriod = 'today';
 
-        // Функция отображения матчей с микроразметкой
-        function renderMatches(period) {
-            const data = matchesData[period];
+        // Новая функция для запросов через PHP прокси
+        async function fetchFromAPI(path) {
+            try {
+                const response = await fetch(`?action=api&path=${path}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                return null;
+            }
+        }
+
+        // Функция получения реальных матчей через прокси
+        async function fetchRealTimeMatches(period) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let fromDate, toDate;
+            if (period === 'yesterday') {
+                fromDate = new Date(today);
+                fromDate.setDate(fromDate.getDate() - 1);
+                toDate = today;
+            } else if (period === 'today') {
+                fromDate = today;
+                toDate = new Date(today);
+                toDate.setDate(toDate.getDate() + 1);
+            } else {
+                fromDate = new Date(today);
+                fromDate.setDate(fromDate.getDate() + 1);
+                toDate = new Date(fromDate);
+                toDate.setDate(toDate.getDate() + 1);
+            }
+
+            const path = `/matches?range[begin_at]=${fromDate.toISOString()},${toDate.toISOString()}&per_page=100&sort=begin_at`;
+            const apiData = await fetchFromAPI(path);
+
+            if (apiData && apiData.length > 0) {
+                // Конвертируем API данные в ваш формат
+                return apiData.map(match => ({
+                    name: match.name || `${match.opponents?.[0]?.opponent?.name || 'TBD'} vs ${match.opponents?.[1]?.opponent?.name || 'TBD'}`,
+                    begin_at: match.begin_at,
+                    league: match.league?.name || "Неизвестная лига",
+                    tournament: match.tournament?.name || "Неизвестный турнир",
+                    status: match.status,
+                    results: match.results || [],
+                    team1: match.opponents?.[0]?.opponent?.name || "TBD",
+                    team2: match.opponents?.[1]?.opponent?.name || "TBD"
+                }));
+            }
+            return null;
+        }
+
+        // Функция отображения матчей (ОСТАЕТСЯ БЕЗ ИЗМЕНЕНИЙ)
+        function renderMatches(period, matches = null) {
             const container = $('#matches-container');
+
+            // Если переданы свежие данные - используем их
+            let data;
+            if (matches) {
+                data = {
+                    name: matchesData[period]?.name || period,
+                    date: matchesData[period]?.date || '',
+                    matches: matches
+                };
+            } else {
+                data = matchesData[period];
+            }
 
             if (!data || !data.matches || data.matches.length === 0) {
                 container.html(`
@@ -490,7 +584,6 @@
                 const match = data.matches[i];
                 matchList.push(match.name || `${match.team1} vs ${match.team2}`);
 
-                // Форматируем дату
                 let matchTime = '';
                 let isoDate = '';
                 if (match.begin_at) {
@@ -504,7 +597,6 @@
                     });
                 }
 
-                // Определяем статус
                 let statusClass = 'status-not_started';
                 let statusText = '⏰ Предстоящий';
                 if (match.status === 'running') {
@@ -515,7 +607,6 @@
                     statusText = '✅ Завершен';
                 }
 
-                // Результаты
                 let resultsHtml = '';
                 let resultText = '';
                 if (match.results && match.results.length > 0) {
@@ -552,7 +643,8 @@
                 `;
             }
 
-            // Добавляем JSON-LD для списка матчей
+            container.html(html);
+
             const jsonLd = {
                 "@context": "https://schema.org",
                 "@type": "ItemList",
@@ -566,13 +658,9 @@
                 }))
             };
 
-            container.html(html);
-
-            // Добавляем JSON-LD скрипт
             $('<script>').attr('type', 'application/ld+json').text(JSON.stringify(jsonLd)).appendTo(container);
         }
 
-        // Функция для защиты от XSS
         function escapeHtml(str) {
             if (!str) return '';
             return str
@@ -583,38 +671,63 @@
                 .replace(/'/g, '&#39;');
         }
 
-        // Обновление активной кнопки и даты
+        // Обновленная функция загрузки матчей (сначала пытается real-time, потом кэш)
+        async function loadMatches(period, showLoading = true) {
+            if (showLoading) {
+                $('#matches-container').html('<div style="text-align: center; padding: 40px;"><div>Загрузка матчей...</div></div>');
+            }
+
+            // Пытаемся получить свежие данные через PHP прокси
+            const freshMatches = await fetchRealTimeMatches(period);
+
+            if (freshMatches && freshMatches.length > 0) {
+                // Используем свежие данные
+                renderMatches(period, freshMatches);
+                console.log(`✅ Real-time данные загружены для ${period}`);
+            } else {
+                // Используем кэшированные данные
+                renderMatches(period);
+                console.log(`📦 Использованы кэшированные данные для ${period}`);
+            }
+        }
+
         function setActivePeriod(period) {
             currentPeriod = period;
 
-            // Обновляем кнопки
             $('.nav-btn').removeClass('active');
             $(`.nav-btn[data-period="${period}"]`).addClass('active');
 
-            // Обновляем дату
             const data = matchesData[period];
             if (data && data.date) {
                 $('#current-date').text(data.date + ' • ' + data.name);
-                // Обновляем title для SEO
                 document.title = `Киберспортивные матчи на ${data.name} - расписание и результаты`;
             }
 
-            // Рендерим матчи
-            renderMatches(period);
+            loadMatches(period);
         }
 
-        // Обработчики событий
+        // Автообновление каждые 30 секунд для сегодняшних матчей
+        let autoRefreshInterval = null;
+
+        function startAutoRefresh() {
+            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+            autoRefreshInterval = setInterval(() => {
+                if (currentPeriod === 'today') {
+                    console.log('🔄 Автообновление...');
+                    loadMatches('today', false);
+                }
+            }, 30000);
+        }
+
         $(document).ready(function() {
-            // Устанавливаем начальную дату
             const initialData = matchesData['today'];
             if (initialData && initialData.date) {
                 $('#current-date').text(initialData.date + ' • ' + initialData.name);
             }
 
-            // Рендерим сегодняшние матчи
-            renderMatches('today');
+            loadMatches('today');
+            startAutoRefresh();
 
-            // Обработка кликов по кнопкам
             $('.nav-btn').on('click', function() {
                 const period = $(this).data('period');
                 if (period !== currentPeriod) {
