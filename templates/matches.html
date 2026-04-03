@@ -2,7 +2,7 @@
 header('Content-Type: text/html; charset=utf-8');
 
 // тут чтобы хранить API токен в безопасности.
-$API_TOKEN = '{{ api_token }}'; // ЗАМЕНИТЕ НА РЕАЛЬНЫЙ ТОКЕН
+$API_TOKEN = '{{ api_token }}';
 
 if (isset($_GET['action']) && $_GET['action'] === 'api') {
     header('Content-Type: application/json');
